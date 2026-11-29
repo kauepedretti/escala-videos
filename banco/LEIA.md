@@ -23,3 +23,10 @@ Cartas de Yu-Gi-Oh organizadas por arquétipo/tema: `constellar/`, `tellarknight
   - A `via-lactea-vista-de-cima-ia-v2` é a usada no EP124.
   - Ferradura Cósmica real enviada pelo Kauê: `ferradura-cosmica-hubble.jpg`. A imagem `hubble-anel-de-einstein-alinhamento-de-galaxias-potw1151a` é OUTRO anel de Einstein (não é a Ferradura).
   - Os dois panoramas coloridos de Vênus são da Venera 13 (confirmado pelo Kauê): `venera-13-chao-de-venus`, `venera-13-panorama-colorido`, `venera-13-foto-final-dominio-publico`.
+
+- 29/11 (2): 67 imagens que estavam soltas na RAIZ do repositório (fora do `banco/`) foram separadas por tema.
+  - `yugioh-cartas/drytron/`: 15 cartas Drytron (EP122). Falta a Drytron Meteor Shower.
+  - EP122 (Draco): mapas e gravuras em `constelacoes/` e `ilustracoes-nao-reais/` (precessão, Quadrans Muralis, Ursa Maior, Draco IAU); eclipses e cometa 21P em `planetas-e-sistema-solar/`; meteoros Draconids e Quadrantids em `galaxias-estrelas-nebulosas/`; retratos de Bradley e Mendel em `cientistas-retratos/`.
+  - EP175/176 (céu de SP e MG): observatórios e planetários em `observatorios-e-planetarios/`; paisagens (Amparo, Serra do Cipó, Gonçalves, São Thomé) em `terra-e-natureza/`; Via Láctea em `galaxias-estrelas-nebulosas/`.
+  - Origem desconhecida (conferir o local antes de legendar): `galpao-com-telescopio`, `telescopio-em-observatorio-origem-desconhecida`, `observatorio-vista-aerea-origem-desconhecida`, `ceu-noturno-estrada-origem-desconhecida`.
+  - `ursa-maior-mapa-cirilico-esquema-ilustracao`: legendas em cirílico, melhor usar `ursa-maior-grande-carruagem-alioth-merak-esquema-ilustracao`.
