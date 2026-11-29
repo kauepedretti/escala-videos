@@ -20,4 +20,6 @@ Cartas de Yu-Gi-Oh organizadas por arquétipo/tema: `constellar/`, `tellarknight
 - 29/11: 36 itens soltos na raiz separados por tema (pedidos EP26, 27, 28, 29, 30, 36, 124 e extras).
   - Fotos reais: `galaxias-estrelas-nebulosas/` (Helix Hubble e Spitzer, Holmberg 15A, Ferradura Cósmica, TON 618), `terra-e-natureza/` (Bering, selva de Darién), `corpo-e-pessoas/` (Karl Bushby, piscina), `planetas-e-sistema-solar/` (Vênus/Venera), `missoes-foguetes-astronautas/` (sondas Venera), nova pasta `observatorios-e-planetarios/` (Planetário do Ibirapuera, EP175).
   - Ilustrações, mapas e IA em `ilustracoes-nao-reais/` (sempre rotular "ilustração" ou "esquema ilustrativo"): diagramas do coração, mapas CfA/SDSS, simulação Millennium, conceito de anã branca (ESA), visualização NASA do jato de buraco negro, e as imagens do Seedream (anã branca com dois anéis, Via Láctea vista de cima, Laniakea teia, pessoa em desenho e em 3D; `-ia-v1/-v2`).
-  - A `via-lactea-vista-de-cima-ia-v2` é a usada no EP124. Dúvida: `ferradura-cosmica-hubble-potw1151a` foi identificada pelo pedido da planilha, conferir se é mesmo a Ferradura Cósmica.
+  - A `via-lactea-vista-de-cima-ia-v2` é a usada no EP124.
+  - Ferradura Cósmica real enviada pelo Kauê: `ferradura-cosmica-hubble.jpg`. A imagem `hubble-anel-de-einstein-alinhamento-de-galaxias-potw1151a` é OUTRO anel de Einstein (não é a Ferradura).
+  - Os dois panoramas coloridos de Vênus são da Venera 13 (confirmado pelo Kauê): `venera-13-chao-de-venus`, `venera-13-panorama-colorido`, `venera-13-foto-final-dominio-publico`.
