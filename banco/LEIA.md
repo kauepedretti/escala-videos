@@ -30,3 +30,5 @@ Cartas de Yu-Gi-Oh organizadas por arquétipo/tema: `constellar/`, `tellarknight
   - EP175/176 (céu de SP e MG): observatórios e planetários em `observatorios-e-planetarios/`; paisagens (Amparo, Serra do Cipó, Gonçalves, São Thomé) em `terra-e-natureza/`; Via Láctea em `galaxias-estrelas-nebulosas/`.
   - Origem desconhecida (conferir o local antes de legendar): `galpao-com-telescopio`, `telescopio-em-observatorio-origem-desconhecida`, `observatorio-vista-aerea-origem-desconhecida`, `ceu-noturno-estrada-origem-desconhecida`.
   - `ursa-maior-mapa-cirilico-esquema-ilustracao`: legendas em cirílico, melhor usar `ursa-maior-grande-carruagem-alioth-merak-esquema-ilustracao`.
+
+- 29/11 (3): `ilustracoes-nao-reais/ana-branca-j1328-dois-aneis-ilustracao-eso.jpg` (ESO, enviada pelo Kauê; usada no EP26). Falta, para o EP27, a foto real do filamento da teia cósmica (MUSE/VLT, Tornotti/Univ. Milano-Bicocca, 2025): https://www.mpg.de/24060014/researchers-capture-direct-high-definition-image-of-the-cosmic-web (o vídeo usa a simulação Millennium rotulada até a foto chegar).
