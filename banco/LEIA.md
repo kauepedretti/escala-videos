@@ -32,3 +32,5 @@ Cartas de Yu-Gi-Oh organizadas por arquétipo/tema: `constellar/`, `tellarknight
   - `ursa-maior-mapa-cirilico-esquema-ilustracao`: legendas em cirílico, melhor usar `ursa-maior-grande-carruagem-alioth-merak-esquema-ilustracao`.
 
 - 29/11 (3): `ilustracoes-nao-reais/ana-branca-j1328-dois-aneis-ilustracao-eso.jpg` (ESO, enviada pelo Kauê; EP26). EP27: `galaxias-estrelas-nebulosas/teia-cosmica-filamento-muse-vlt-2025-cor-falsa.png` (dados reais MUSE/VLT, cor falsa), `ilustracoes-nao-reais/teia-cosmica-filamento-mapa-contornos-esquema-ilustracao.png` e `teia-cosmica-simulacao-azul-ilustracao.png`.
+
+- 30/11: nova pasta `perguntas-comentarios/` (prints de comentários de seguidores para a série Você perguntou). `ep128-leandro-moraes7-luz-eletrica-comentario.jpg`: pergunta do @leandro_moraes7 (luz elétrica × luz do Sol × reação nuclear); Kauê autorizou marcar e mostrar no vídeo (EP128).
