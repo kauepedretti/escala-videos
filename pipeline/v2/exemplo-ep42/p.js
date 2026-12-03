@@ -1,0 +1,5 @@
+const P=[[0,3.24,"E se a gente espremesse todas as estrelas do universo?",["espremesse","estrelas"]],[3.73,8.71,"No universo que dá pra observar, existem uns duzentos sextilhões de estrelas.",["duzentos","sextilhões"]],[9.0,11.3,"Um dois com vinte e três zeros.",["vinte","três","zeros."]],
+[11.59,15.81,"Elas estão espalhadas por uma bola de noventa e três bilhões de anos-luz.",["noventa","três","bilhões"]],[16.17,18.89,"Agora junta todas. Uma colada na outra.",["junta"]],[19.08,20.8,"Sem espaço vazio nenhum.",["vazio"]],
+[21.07,26.27,"Contando cada uma do tamanho do Sol, sobraria uma bola com uns quatro anos-luz de raio.",["quatro","anos-luz"]],[26.63,28.06,"Quatro anos-luz.",["quatro"]],[28.31,34.71,"Praticamente a distância até Proxima Centauri, a estrela mais perto da gente.",["proxima","centauri,"]],
+[34.87,38.48,"Ou seja: todas as estrelas de todas as galáxias caberiam no espaço entre o Sol e a vizinha.",["todas","galáxias"]],[38.76,40.45,"Todo o resto... é vazio.",["vazio."]],[40.76,42.52,"O universo não é grande.",[],"mid"],
+[48.0,48.5,"É ABSURDO.",[],"hidden"],[49.0,49.5,"",[],"hidden"]]; const DURATION=42.76;
