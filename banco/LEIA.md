@@ -53,3 +53,8 @@ Cartas de Yu-Gi-Oh organizadas por arquétipo/tema: `constellar/`, `tellarknight
 - 06/12 (3): `ciencia-e-laboratorio/`: relógio de césio NIST-F1/F2 (técnico ajustando o aparelho; foto real, só 590x330, usar pequena).
 - 06/12 (4): `ilustracoes-nao-reais/`: Haumea (alongada) com 2 luas, 2 versões de conceito de artista (v2 inclui o anel, descoberto em 2017; cores avermelhadas da v2 são licença artística). Sempre rotular como ilustração.
 - 06/12 (5): `ciencia-e-laboratorio/`: relógio ótico de rede de estrôncio (JILA/NIST), foto real em alta resolução.
+
+## 10/12/2026 – organização das fotos soltas da raiz
+76 fotos que estavam na raiz foram para as pastas por tema, com nome começando pelo EP (ex.: `ep173-saturno-webb-2023.jpg`). 3 duplicatas exatas foram apagadas (Dalby, Gaia, maxresdefault = CEU Brotas 3).
+Arquivos com `IDENTIFICAR`, `ORIGEM-DESCONHECIDA` ou `NAO-E-A` no nome: não usar sem confirmar com o Kauê.
+Quais fotos cada vídeo usa: coluna Observação do EP na planilha (linha "🎞️ GERADOR DE REELS").
