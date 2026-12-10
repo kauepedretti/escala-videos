@@ -66,3 +66,5 @@ Roman (primeiras imagens, 07/12): carina, grande-nuvem-de-magalhaes, fornax-a, c
 `yugioh-cartas/ursarctic/`: 14 cartas copiadas do repositório do TikTok (escala-videos-tk). Mapa do Grande Carro e gravura de Bode (1801) em `ilustracoes-nao-reais/ep176-*`.
 
 - terra-e-natureza/everest-face-norte-luca-galuzzi.jpg: Everest, face norte, vista da base no Tibete (foto real, Luca Galuzzi, 2006). Uso: EP100 Olympus Mons (comparação de altura).
+
+- 10/12: copiados do repositório do TikTok: cientistas-retratos/einstein-anos-1920.jpg, william-herschel-retrato-abbott.jpeg, le-verrier-retrato.jpg e historia/antiguidade/julio-cesar-busto.jpg.
