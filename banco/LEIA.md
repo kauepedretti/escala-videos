@@ -64,3 +64,5 @@ Fotos novas da raiz foram para as pastas com nome começando pelo EP. Apagadas p
 Roman (primeiras imagens, 07/12): carina, grande-nuvem-de-magalhaes, fornax-a, campo-profundo, centro-via-lactea, orion em `galaxias-estrelas-nebulosas/ep171-roman-*`; clipe do coronógrafo em `videos-do-banco/ep171-roman-coronografo-clip.mp4`.
 `videos-do-banco/ep030-ton618-comparacao-nasa-svs-14335.mp4`: vídeo NASA SVS 14335 recomprimido (174 MB → 61 MB, mesma resolução 1080p) para caber no GitHub.
 `yugioh-cartas/ursarctic/`: 14 cartas copiadas do repositório do TikTok (escala-videos-tk). Mapa do Grande Carro e gravura de Bode (1801) em `ilustracoes-nao-reais/ep176-*`.
+
+- terra-e-natureza/everest-face-norte-luca-galuzzi.jpg: Everest, face norte, vista da base no Tibete (foto real, Luca Galuzzi, 2006). Uso: EP100 Olympus Mons (comparação de altura).
