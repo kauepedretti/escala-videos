@@ -1,6 +1,6 @@
 # Banco de imagens e vídeos — Escala do Absurdo
 
-Como subir: abra a subpasta → **Add file → Upload files** → arraste os arquivos → **Commit changes**.
+**Como subir (desde 10/12/2026): tudo em `banco/_entrada/`** → **Add file → Upload files** → arraste → **Commit changes**. O chat de CONTEÚDO confere e move para a pasta certa. A cada envio o GitHub roda o checador de duplicatas (`tools/checar_duplicatas.py`; pares liberados em `banco/.duplicatas-permitidas.txt`).
 
 - `nasa/` — fotos reais da NASA, ESA, Webb, Hubble
 - `planetas-e-sistema-solar/`
@@ -28,7 +28,7 @@ Cartas de Yu-Gi-Oh organizadas por arquétipo/tema: `constellar/`, `tellarknight
   - `yugioh-cartas/drytron/`: 15 cartas Drytron (EP122). Falta a Drytron Meteor Shower.
   - EP122 (Draco): mapas e gravuras em `constelacoes/` e `ilustracoes-nao-reais/` (precessão, Quadrans Muralis, Ursa Maior, Draco IAU); eclipses e cometa 21P em `planetas-e-sistema-solar/`; meteoros Draconids e Quadrantids em `galaxias-estrelas-nebulosas/`; retratos de Bradley e Mendel em `cientistas-retratos/`.
   - EP175/176 (céu de SP e MG): observatórios e planetários em `observatorios-e-planetarios/`; paisagens (Amparo, Serra do Cipó, Gonçalves, São Thomé) em `terra-e-natureza/`; Via Láctea em `galaxias-estrelas-nebulosas/`.
-  - Origem desconhecida (conferir o local antes de legendar): `galpao-com-telescopio`, `telescopio-em-observatorio-origem-desconhecida`, `observatorio-vista-aerea-origem-desconhecida`, `ceu-noturno-estrada-origem-desconhecida`.
+  - Origem desconhecida (conferir o local antes de legendar): `galpao-com-telescopio`, `telescopio-em-observatorio-origem-desconhecida`, `ceu-brotas-predio` (era a mesma foto que `observatorio-vista-aerea-origem-desconhecida`, apagada), `ceu-noturno-estrada-origem-desconhecida`.
   - `ursa-maior-mapa-cirilico-esquema-ilustracao`: legendas em cirílico, melhor usar `ursa-maior-grande-carruagem-alioth-merak-esquema-ilustracao`.
 
 - 29/11 (3): `ilustracoes-nao-reais/ana-branca-j1328-dois-aneis-ilustracao-eso.jpg` (ESO, enviada pelo Kauê; EP26). EP27: `galaxias-estrelas-nebulosas/teia-cosmica-filamento-muse-vlt-2025-cor-falsa.png` (dados reais MUSE/VLT, cor falsa), `ilustracoes-nao-reais/teia-cosmica-filamento-mapa-contornos-esquema-ilustracao.png` e `teia-cosmica-simulacao-azul-ilustracao.png`.
@@ -75,3 +75,5 @@ Roman (primeiras imagens, 07/12): carina, grande-nuvem-de-magalhaes, fornax-a, c
 - Apagados: duplicatas (Aldebaran, Dohko, Eratóstenes, Steve Jobs), PHOBOS.webp (é a Phobos-Grunt de 2011, não a Phobos de 1988), "gelo da Phoenix 1" (é o braço da InSight), mapa Britannica do Vesúvio (marca d água), anfiteatro de Cápua e pintura de Constantino XI (fora do roteiro ou sem confirmação), Capricórnio borrado, Retsua, imagens sem nome images-2 a 6 (fan art, jogo ou possível IA), um cavaleiro com surplice não identificado, uma 3ª placa do eclipse sem origem confirmada.
 
 - 10/12 (pedido do Kauê): pasta nova `REF-VIDEOS/` na raiz do repositório, com vídeos completos de referência (COM e SEM "É ABSURDO", e um todo em vetor), as vinhetas e o pipeline atual (README.md dentro). Não é banco de imagens.
+
+- 10/12 (noite): criada a caixa de entrada `banco/_entrada/` e o checador automático de duplicatas. Apagadas 13 cópias idênticas (fica um arquivo de cada): Lemaître `-01-2`, `aries-2`, `constelacoes/ursa-maior-bode-1801-gravura` (fica a de `ilustracoes-nao-reais/ep176-…`), `ep036-piscina-olimpica-dalby` (fica `piscina-dalby-aprenda-a-nadar`), `serra-da-canastra-via-lactea-1` (fica `galaxias-estrelas-nebulosas/via-lactea-ceu-noturno-carro-iluminado`), `observatorio-vista-aerea-origem-desconhecida` (fica `ceu-brotas-predio`), `NASA_solar_power_satellite_concept_1976` (fica `satelite-de-energia-solar-conceito-nasa-1976-ilustracao`), duas cópias do cheeseburger da ISS (fica `iss-peggy-whitson-cheeseburger-espacial`), `yugioh-cartas/drytron/ursarctic-drytron` (fica em `ursarctic/`) e as cartas Satellarknight/Darktellarknight com `-2`. ⚠️ `ilustracoes-nao-reais/ep030-ton618-ilustracao.jpg` é a MESMA foto real do SDSS que `galaxias-estrelas-nebulosas/ton-618-sdss.jpg` (não é ilustração); mantida porque o EP030 usa esse caminho.

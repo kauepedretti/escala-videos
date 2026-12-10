@@ -1,0 +1,28 @@
+name: Checar fotos duplicadas
+
+on:
+  push:
+    paths:
+      - "banco/**"
+  workflow_dispatch:
+
+jobs:
+  checar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pillow
+      - name: Procurar duplicatas no banco
+        run: |
+          set -o pipefail
+          python3 tools/checar_duplicatas.py banco 2>/dev/null | tee resultado.txt
+      - name: Resumo
+        if: always()
+        run: |
+          echo "## Checador de duplicatas" >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          cat resultado.txt >> "$GITHUB_STEP_SUMMARY" || true
+          echo '```' >> "$GITHUB_STEP_SUMMARY"

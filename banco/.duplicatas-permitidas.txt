@@ -1,0 +1,42 @@
+# Pares que o checador de duplicatas NÃO deve acusar (um por linha: caminho1 | caminho2).
+# Lista criada em 10/12/2026 com os pares PARECIDOS que já existiam (versões v1/v2, originais x editados, ilustrações escuras parecidas).
+# ton-618: as duas são a MESMA foto real do SDSS; ep030-ton618-ilustracao.jpg está com nome errado (não é ilustração), mantida porque o EP030 já usa esse caminho.
+# Para liberar um par novo, acrescente a linha aqui.
+banco/galaxias-estrelas-nebulosas/ton-618-sdss.jpg | banco/ilustracoes-nao-reais/ep030-ton618-ilustracao.jpg
+banco/dinossauros/archaeopteryx.jpg | banco/dinossauros/originais/Archaeopteryx.jpg
+banco/dinossauros/argentinossauro.jpg | banco/dinossauros/originais/Argentinossauro.jpg
+banco/dinossauros/espinossauro.jpg | banco/dinossauros/originais/Espinossauro.jpg
+banco/dinossauros/estegossauro.jpg | banco/dinossauros/originais/Estegossauro (Stegosaurus).jpg
+banco/dinossauros/extras/penas-ilustracao-2.jpg | banco/dinossauros/originais/PAARDAL.jpg.avif
+banco/dinossauros/extras/protea-flor-moderna.jpg | banco/dinossauros/originais/FLORANTIGA2.jpg
+banco/dinossauros/flores.jpg | banco/dinossauros/originais/FLORANTIGA1.jpg.webp
+banco/dinossauros/mamiferos.jpg | banco/dinossauros/originais/MAMIFERO ANTIGO.jpg.webp
+banco/dinossauros/originais/DINO PRIMITIVO )NATGEO).jpg | banco/dinossauros/primeiros.jpg
+banco/dinossauros/originais/DINONCOM PENAS (Velociraptor).jpg | banco/dinossauros/penas.jpg
+banco/dinossauros/originais/Staurikosaurus.jpg | banco/dinossauros/stauriko.jpg
+banco/dinossauros/originais/T. Rex.jpg | banco/dinossauros/trex.jpg
+banco/dinossauros/originais/Triceratops.jpg | banco/dinossauros/triceratops.jpg
+banco/galaxias-estrelas-nebulosas/Bullet_Cluster_NIRCam_Image_bullet-cluster.jpg | banco/galaxias-estrelas-nebulosas/Bullet_Cluster_NIRCam_Image_bullet-cluster.tiff.jpg
+banco/galaxias-estrelas-nebulosas/buraco-negro-m87-eht.jpg | banco/galaxias-estrelas-nebulosas/buraco-negro-m87-primeira-foto-eht.jpg
+banco/galaxias-estrelas-nebulosas/hubble-deep-field-1995-stsci-v2.jpg | banco/galaxias-estrelas-nebulosas/hubble-deep-field-1995-stsci.jpg
+banco/ilustracoes-nao-reais/aglomerado-lente-gravitacional-ilustracao.jpg | banco/ilustracoes-nao-reais/lente-gravitacional-earendel-ia-ilustracao.jpg
+banco/ilustracoes-nao-reais/anel-de-particulas-galaxia-central-ilustracao.jpg | banco/ilustracoes-nao-reais/nuvem-de-oort-ia-ilustracao.jpg
+banco/ilustracoes-nao-reais/galaxias-em-fusao-teia-cosmica-v1-ilustracao.jpg | banco/ilustracoes-nao-reais/galaxias-em-fusao-teia-cosmica-v2-ilustracao.jpg
+banco/ilustracoes-nao-reais/grande-atrator-espiral-azul-ia-v1-ilustracao.jpg | banco/ilustracoes-nao-reais/grande-atrator-espiral-azul-ia-v2-ilustracao.jpg
+banco/ilustracoes-nao-reais/grande-atrator-espiral-azul-ia-v1-ilustracao.jpg | banco/ilustracoes-nao-reais/redemoinho-escuro-teia-cosmica-v1-ilustracao.jpg
+banco/ilustracoes-nao-reais/grande-atrator-espiral-azul-ia-v1-ilustracao.jpg | banco/ilustracoes-nao-reais/redemoinho-escuro-teia-cosmica-v2-ilustracao.jpg
+banco/ilustracoes-nao-reais/grande-atrator-espiral-azul-ia-v2-ilustracao.jpg | banco/ilustracoes-nao-reais/redemoinho-escuro-teia-cosmica-v1-ilustracao.jpg
+banco/ilustracoes-nao-reais/grande-atrator-espiral-azul-ia-v2-ilustracao.jpg | banco/ilustracoes-nao-reais/redemoinho-escuro-teia-cosmica-v2-ilustracao.jpg
+banco/ilustracoes-nao-reais/planeta-rochoso-avermelhado-render-ilustracao-origem-a-conferir.webp | banco/ilustracoes-nao-reais/sedna-ilustracao-artista.jpg
+banco/ilustracoes-nao-reais/redemoinho-escuro-teia-cosmica-v1-ilustracao.jpg | banco/ilustracoes-nao-reais/redemoinho-escuro-teia-cosmica-v2-ilustracao.jpg
+banco/ilustracoes-nao-reais/vazio-bootes-dourado-ia-v2-ilustracao.jpg | banco/ilustracoes-nao-reais/vazio-cosmico-teia-ilustracao.jpg
+banco/ilustracoes-nao-reais/voyager-bolha-heliosfera-ilustracao.jpg | banco/ilustracoes-nao-reais/voyager-heliopausa-ia-ilustracao.jpg
+banco/missoes-foguetes-astronautas/2016_Falcon_9_at_Vandenberg_Air_Force_Base-v2.jpg | banco/missoes-foguetes-astronautas/2016_Falcon_9_at_Vandenberg_Air_Force_Base.jpg
+banco/missoes-foguetes-astronautas/Apollo_11_Launch_-_GPN-2000-000630.jpg | banco/missoes-foguetes-astronautas/saturno-v-apollo-11-lancamento.jpg
+banco/missoes-foguetes-astronautas/Falcon_9_first_stage_at_LZ-1(two).jpg | banco/missoes-foguetes-astronautas/Falcon_9_first_stage_at_LZ-1two-v2.jpg
+banco/missoes-foguetes-astronautas/Voyager_Proof_Test_Model_PIA21477.jpg | banco/missoes-foguetes-astronautas/voyager-modelo-de-teste-1977-nasa.jpg
+banco/observatorios-e-planetarios/observatorio-abrahao-de-moraes-valinhos.jpeg | banco/observatorios-e-planetarios/telescopio-em-observatorio-origem-desconhecida.jpeg
+banco/planetas-e-sistema-solar/ep173-saturno-dia-que-a-terra-sorriu-pia17172-1600.jpg | banco/planetas-e-sistema-solar/ep173-saturno-dia-que-a-terra-sorriu-pia17172.jpg
+banco/planetas-e-sistema-solar/mercurio-mapa-global-messenger-1.jpeg | banco/planetas-e-sistema-solar/mercurio-mapa-global-messenger-2.jpeg
+banco/planetas-e-sistema-solar/venus-magellan-radar-180-graus-alta-resolucao-nasa.jpg | banco/planetas-e-sistema-solar/venus-magellan-radar-nasa.jpg
+banco/terra-e-natureza/aurora-boreal-islandia-casa-e-montanha.jpg | banco/terra-e-natureza/aurora-islandia-praia-montanha.jpg
