@@ -56,5 +56,5 @@ Cartas de Yu-Gi-Oh organizadas por arquétipo/tema: `constellar/`, `tellarknight
 
 ## 10/12/2026 – organização das fotos soltas da raiz
 76 fotos que estavam na raiz foram para as pastas por tema, com nome começando pelo EP (ex.: `ep173-saturno-webb-2023.jpg`). 3 duplicatas exatas foram apagadas (Dalby, Gaia, maxresdefault = CEU Brotas 3).
-Arquivos com `IDENTIFICAR`, `ORIGEM-DESCONHECIDA` ou `NAO-E-A` no nome: não usar sem confirmar com o Kauê.
+Na revisão do mesmo dia, as 8 imagens duvidosas foram APAGADAS a pedido do Kauê (nebulosa de print sem nome, Órion .avif, 2 imagens STScI sem identificação, Júpiter com luas de origem desconhecida, NGC 6764 que não é a NGC 6744, Armillaria mellea que não é a ostoyae, capa do Gaia com texto).
 Quais fotos cada vídeo usa: coluna Observação do EP na planilha (linha "🎞️ GERADOR DE REELS").
