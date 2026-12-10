@@ -68,3 +68,5 @@ Roman (primeiras imagens, 07/12): carina, grande-nuvem-de-magalhaes, fornax-a, c
 - terra-e-natureza/everest-face-norte-luca-galuzzi.jpg: Everest, face norte, vista da base no Tibete (foto real, Luca Galuzzi, 2006). Uso: EP100 Olympus Mons (comparação de altura).
 
 - 10/12: copiados do repositório do TikTok: cientistas-retratos/einstein-anos-1920.jpg, william-herschel-retrato-abbott.jpeg, le-verrier-retrato.jpg e historia/antiguidade/julio-cesar-busto.jpg.
+
+- 10/12 (enviadas pelo Kauê p/ EP133): cientistas-retratos/einstein-1921-schmutzer-sepia-lousa.jpg (Einstein, foto real, F. Schmutzer 1921); cientistas-retratos/eratostenes-busto-gesso.jpg (busto de Eratóstenes, foto real de busto); tecnologia-e-ia/steve-jobs-apresenta-primeiro-iphone-2007.jpg (foto real, apresentação do iPhone); tecnologia-e-ia/chatgpt-chip-logo-arte-ilustracao.jpg (arte promocional, NÃO é foto: usar rótulo "ilustração"). Pasta nova: tecnologia-e-ia/.
