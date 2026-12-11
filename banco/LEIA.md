@@ -105,3 +105,5 @@ Roman (primeiras imagens, 07/12): carina, grande-nuvem-de-magalhaes, fornax-a, c
   - Não copiado: CHRONOMALY/esfinge-de-gize.jpg (igual a `historia/egito/Sphinx_and_the_Great_Pyramid_of_Giza_panorama.jpg`, já no banco) e ANCIENT-GEAR/Antikythera.JPG (é a ILHA de Anticítera à noite, não o mecanismo).
 
 - 11/12 (EP180, enviadas no chat): `yugioh-cartas/chronomaly/chronomaly-thunder-pot-anime.jpg` (carta só do anime, versão japonesa), `chronomaly-antikythira-gear-anime-fan-render.jpg` (carta só do anime; montagem de fã com "© exile0025.deviantart.com" no rodapé), `historia/ep180-bateria-de-bagda.jpg` (foto real: pote, cobre e ferro), `historia/ep180-maquina-de-anticitera.jpg` (foto real dos fragmentos no museu de Atenas). NÃO entrou: a imagem "Parthian battery jar" (pote cortado ao meio com texto da página History Wall): tem cara de imagem gerada por IA.
+
+- 11/12 (EP181, enviadas no chat): `historia/ep181-tabuinha-babilonia-jupiter.jpg` (tabuinha cuneiforme, foto real) e `historia/ep181-esferas-de-pedra-costa-rica.jpg` (esferas do Diquís, Finca 6; convertida de .webp). As cartas Stone Bola e Ley Line Power (só do anime) não serão usadas, a pedido do Kauê.
