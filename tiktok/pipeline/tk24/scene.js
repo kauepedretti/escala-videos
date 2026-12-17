@@ -14,7 +14,7 @@ const CR = { 'charlemagne-albrecht-durer-portrait': 'Carlos Magno · Albrecht D�
  'death-of-roland-jean-fouquet-grandes-chroniques': 'morte de Rolando em Roncesvales · Jean Fouquet, séc. XV', 'song-of-roland-digby-23-bodleian-manuscript': 'A Canção de Rolando · manuscrito Digby 23, Oxford', 'durandal-rocamadour-sword-in-rock': 'a espada cravada em Rocamadour · foto real',
  'joyeuse-sword-louvre': 'a espada "Joyeuse" · Museu do Louvre, foto real', 'holger-danske-kronborg-statue': 'Ogier (Holger Danske) dormindo em Kronborg · foto real', 'astolfo-moon-gustave-dore-orlando-furioso': 'Astolfo voa até a Lua · Gustave Doré', 'bradamante-orlando-furioso-painting': 'cena do poema Orlando Furioso · pintura antiga', 'bradamante-orlando-furioso-painting2': 'Bradamante · gravura antiga' };
 const PHOTOS = Object.keys(CR);
-const CARDS = ['infernoble-knight-emperor-charles','infernoble-knight-roland','infernoble-knight-captain-roland','infernoble-arms-durendal','infernoble-knight-oliver','infernoble-arms-hauteclere','infernoble-arms-joyeuse','infernoble-knight-ogier','infernoble-knight-astolfo','angelica-princessof-noble-arms','courageous-crimson-chevalier-bradamante','infernoble-knight-renaud'];
+const CARDS = ['infernoble-knight-emperor-charles','infernoble-knight-roland','infernoble-knight-captain-roland','infernoble-arms-durendal','infernoble-knight-oliver','infernoble-arms-hauteclere','infernoble-arms-joyeuse','infernoble-knight-turpin','infernoble-arms-almace','infernoble-knight-ogier','infernoble-knight-astolfo','angelica-princessof-noble-arms','courageous-crimson-chevalier-bradamante','infernoble-knight-renaud'];
 const NM = { 'angelica-princessof-noble-arms': 'ANGELICA, PRINCESS OF NOBLE ARMS', 'courageous-crimson-chevalier-bradamante': 'COURAGEOUS CRIMSON CHEVALIER BRADAMANTE' };
 const nm = k => NM[k] || k.toUpperCase().replace(/-/g, ' ').replace('KNIGHT ROLAND', 'KNIGHT - ROLAND').replace('KNIGHT RENAUD', 'KNIGHT - RENAUD').replace('ARMS ', 'ARMS - ');
 const SEG = [
@@ -25,7 +25,7 @@ const SEG = [
  S('infernoble-arms-durendal', 53.06, 71.22, 'DURENDAL', [ph(53.06, 'death-of-roland-jean-fouquet-grandes-chroniques'), ph(60.06, 'durandal-rocamadour-sword-in-rock')], [[55.10, 'DURENDAL', 'a espada de Rolando'], [60.06, 'ROCAMADOUR', 'cravada no penhasco'], [63.70, 'SÉCULOS', 'presa na rocha'], [66.34, 'JUNHO DE 2024', 'sumiu']]),
  multi([[71.22, 'infernoble-knight-oliver'], [75.92, 'infernoble-arms-hauteclere']], 79.42, 'OLIVEIROS', [ph(71.22, 'song-of-roland-digby-23-bodleian-manuscript')], [[73.01, 'OLIVEIROS', 'o melhor amigo de Rolando'], [75.92, 'HAUTECLERE', 'a espada dele']]),
  S('infernoble-arms-joyeuse', 79.42, 83.77, 'JOYEUSE', [ph(79.42, 'joyeuse-sword-louvre')], [[81.38, 'JOYEUSE', 'a espada de Carlos Magno']]),
- { k: 'turpin', a: 83.77, b: 91.88, title: 'TURPIN E ALMACE', photos: [ph(83.77, 'death-of-roland-jean-fouquet-grandes-chroniques')], facts: [[85.46, 'TURPIN', 'o arcebispo que lutava'], [88.42, 'ALMACE', 'a espada dele']] },
+ multi([[83.77, 'infernoble-knight-turpin'], [88.42, 'infernoble-arms-almace']], 91.88, 'TURPIN', [ph(83.77, 'death-of-roland-jean-fouquet-grandes-chroniques')], [[85.46, 'TURPIN', 'o arcebispo que lutava'], [88.42, 'ALMACE', 'a espada dele']]),
  S('infernoble-knight-ogier', 91.88, 101.86, 'OGIER', [ph(91.88, 'holger-danske-kronborg-statue')], [[93.64, 'OGIER, O DINAMARQUÊS', ''], [95.52, 'DORME EM KRONBORG', 'e acorda se a Dinamarca precisar']]),
  multi([[101.86, 'infernoble-knight-astolfo'], [110.01, 'angelica-princessof-noble-arms']], 116.53, 'ASTOLFO E ANGÉLICA', [ph(101.86, 'astolfo-moon-gustave-dore-orlando-furioso'), ph(110.01, 'bradamante-orlando-furioso-painting')], [[103.81, 'ASTOLFO', ''], [106.17, 'VOA ATÉ A LUA', 'buscar o juízo de Rolando'], [112.89, 'ANGÉLICA', 'Rolando enlouquece por ela']]),
  S('courageous-crimson-chevalier-bradamante', 116.53, 122.96, 'BRADAMANTE', [ph(116.53, 'bradamante-orlando-furioso-painting2')], [[119.34, 'BRADAMANTE', 'ninguém a derrubava']]),
@@ -239,7 +239,7 @@ function finalGrid(t, a) {
   const T0 = SEG.find(s => s.k === 'final').a;
   txt('UMA RETAGUARDA EMBOSCADA', W / 2, 260, { size: fitSize('UMA RETAGUARDA EMBOSCADA', 60, 980), alpha: a * eo(clamp((t - T0) / 0.4)) });
   txt('E UMA LENDA DE MAIS DE MIL ANOS', W / 2, 340, { size: fitSize('E UMA LENDA DE MAIS DE MIL ANOS', 60, 980), color: GREEN, alpha: a * eo(clamp((t - T0 - 1.2) / 0.4)) });
-  const w = 170, h = w * 86 / 59, gap = 12, PER = 4;
+  const w = 160, h = w * 86 / 59, gap = 12, PER = 5;
   CARDS.forEach((key, i) => { const row = Math.floor(i / PER), col = i % PER;
     const nr = Math.min(PER, CARDS.length - row * PER); const x = W / 2 - (nr * w + (nr - 1) * gap) / 2 + col * (w + gap), y = 440 + row * (h + 14);
     const k = eo(clamp((t - T0 - i * 0.025) / 0.4)); card(key, x, y + (1 - k) * 40, w, a * k); });
