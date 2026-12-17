@@ -1,0 +1,13 @@
+node_modules/
+img/
+stills/
+part*.mp4
+*.tmp.mp4
+video.mp4
+final.mp4
+list.txt
+log*.txt
+audio.mp3
+package-lock.json
+align.json
+node_modules
