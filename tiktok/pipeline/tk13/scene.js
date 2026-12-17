@@ -8,7 +8,6 @@ const lerp = (a, b, s) => a + (b - a) * s;
 const out = document.getElementById('out'), ctx = out.getContext('2d');
 
 const IMG = {};
-const PHOTOS = ['hb','annales','hrb1','hrb2','gawain1','gawain2','graal1','graal2','tristao','tavola','glaston','cruz','dama','joana','camden'];
 const CARDS = ['noble-knight-artorigus','artorigus-king-of-the-noble-knights','sacred-noble-knight-of-king-artorigus','noble-knight-medraut','noble-arms-caliburn','noble-arms-excaliburn','noble-arms-clarent',
  'noble-knight-gawayn','noble-arms-gallatin','ignoble-knight-of-black-laundsallyn','ignoble-knight-of-high-laundsallyn','noble-arms-arfeudutyr','noble-knight-gwalchavad','heritage-of-the-chalice','noble-knight-peredur',
  'noble-knight-iyvanne','noble-knight-drystan','isolde-two-tales-of-the-noble-knights','noble-knight-custennin','noble-knight-bedwyr','noble-knight-borz','noble-knight-eachtar','noble-knight-pellinore','noble-knight-brothers',
@@ -19,7 +18,8 @@ const CR = { hb: 'Historia Brittonum · manuscrito Harley 3859, British Library'
  gawain1: 'Sir Gawain e o Cavaleiro Verde · manuscrito do séc. XIV', gawain2: 'o Cavaleiro Verde diante de Arthur · manuscrito do séc. XIV',
  graal1: 'cena da busca do Graal · manuscrito medieval', graal2: 'cena de cavaleiros · manuscrito medieval',
  tristao: 'Pedra de Tristão, Fowey, Cornualha · foto real', tavola: 'Távola Redonda de Winchester · foto real', glaston: 'abadia de Glastonbury, local do "túmulo de Arthur" · foto real',
- cruz: 'a cruz de chumbo · gravura de William Camden, 1607', dama: 'a Dama do Lago · ilustração antiga', joana: "Joana d'Arc · miniatura do séc. XV", camden: 'Britannia, de William Camden · gravura de William Hole' };
+ cruz: 'a cruz de chumbo · gravura de William Camden, 1607', dama: 'a Dama do Lago · ilustração antiga', joana: "Joana d'Arc · miniatura do séc. XV", camden: 'Britannia, de William Camden · gravura de William Hole', 'arthur-espada-na-pedra': 'Arthur tira a espada da pedra · ilustração antiga', 'bedivere-excalibur-beardsley': 'Bedivere devolve a Excalibur ao lago · Beardsley, 1893', 'guinevere-william-morris-1858': 'Guinevere · William Morris, 1858', 'arthur-tapecaria-nove-herois': 'Rei Arthur · tapeçaria dos Nove Heróis, c. 1400', 'tavola-graal-manuscrito-1470': 'a Távola Redonda e o Graal · manuscrito, c. 1470', 'tavola-graal-visao-manuscrito': 'a visão do Graal na Távola · manuscrito medieval', 'lancelot-manuscrito': 'Lancelot · manuscrito medieval', 'merlin-manuscrito': 'Merlin · manuscrito medieval', 'morgana-sandys-1864': 'Morgana · Frederick Sandys, 1864', 'perceval-chretien-manuscrito': 'Perceval, de Chrétien de Troyes · manuscrito', 'tristao-isolda-mural': 'Tristão e Isolda · pintura medieval', 'tristao-isolda-manuscrito': 'Tristão e Isolda · manuscrito medieval', 'winchester-castelo': 'Great Hall do castelo de Winchester · foto real', 'tavola-winchester-great-hall': 'a Távola Redonda no Great Hall, Winchester · foto real', 'arthur-mordred-gravura': 'Arthur e Mordred em Camlann · gravura antiga' };
+const PHOTOS = Object.keys(CR);
 const ph = (t, k) => [t, k, CR[k]];
 const nm = k => k.toUpperCase().replace(/-/g, ' ').replace('NOBLE ARMS ', 'NOBLE ARMS - ').replace('ARTORIGUS KING', 'ARTORIGUS, KING').replace('GWENHWYFAR QUEEN', 'GWENHWYFAR, QUEEN')
  .replace('MORGAN THE', 'MORGAN, THE').replace('ISOLDE TWO', 'ISOLDE, TWO');
@@ -27,27 +27,27 @@ const S = (k, a, b, chips, photos, facts, extra = {}) => Object.assign({ k, a, b
 const multi = (list, b, chips, photos, facts, extra = {}) => S(list[0][1], list[0][0], b, chips, photos, facts, Object.assign({ names: list.slice(1).map(([t, k]) => [t, nm(k)]), cards: list }, extra));
 const SEG = [
  { k: 'intro', a: 0, b: 8.65 },
- { k: 'existiu', a: 8.65, b: 11.66, title: 'O REI ARTHUR EXISTIU?', photos: [ph(8.65, 'tavola')], facts: [[8.65, 'EXISTIU?', '']] },
+ { k: 'existiu', a: 8.65, b: 11.66, title: 'O REI ARTHUR EXISTIU?', photos: [ph(8.65, 'arthur-tapecaria-nove-herois')], facts: [[8.65, 'EXISTIU?', '']] },
  multi([[11.66, 'noble-knight-artorigus'], [13.42, 'artorigus-king-of-the-noble-knights'], [16.14, 'sacred-noble-knight-of-king-artorigus']], 34.17, 'REI ARTHUR',
-   [ph(11.66, 'hrb2'), ph(20.23, 'hb')], [[18.92, 'REI ARTHUR', ''], [20.23, '~830', 'primeira menção'], [22.9, '12 BATALHAS', ''], [25.7, '960 HOMENS', 'sozinho, diz o texto'], [29.98, 'LENDA', 'para a maioria dos historiadores']]),
- S('noble-knight-medraut', 34.17, 49.85, 'MORDRED', [ph(34.17, 'annales')], [[35.78, 'MORDRED', ''], [36.86, '537', 'anais do País de Gales'], [42.05, 'CAMLANN', 'Arthur e Medraut caíram'], [45.39, 'NÃO DIZ', 'que lutaram entre si'], [47.98, 'A TRAIÇÃO', 'veio depois']]),
+   [ph(11.66, 'arthur-tapecaria-nove-herois'), ph(16.14, 'arthur-espada-na-pedra'), ph(20.23, 'hb'), ph(29.98, 'hrb2')], [[18.92, 'REI ARTHUR', ''], [20.23, '~830', 'primeira menção'], [22.9, '12 BATALHAS', ''], [25.7, '960 HOMENS', 'sozinho, diz o texto'], [29.98, 'LENDA', 'para a maioria dos historiadores']]),
+ S('noble-knight-medraut', 34.17, 49.85, 'MORDRED', [ph(34.17, 'annales'), ph(42.05, 'arthur-mordred-gravura')], [[35.78, 'MORDRED', ''], [36.86, '537', 'anais do País de Gales'], [42.05, 'CAMLANN', 'Arthur e Medraut caíram'], [45.39, 'NÃO DIZ', 'que lutaram entre si'], [47.98, 'A TRAIÇÃO', 'veio depois']]),
  multi([[49.85, 'noble-arms-caliburn'], [58.17, 'noble-arms-excaliburn'], [63.94, 'noble-arms-clarent']], 71.19, 'AS ESPADAS',
-   [ph(49.85, 'hrb1'), ph(58.17, 'dama'), ph(63.94, 'hrb2')], [[51.94, '1136', 'um escritor dá o nome'], [55.95, 'CALEDFWLCH', 'em galês'], [59.18, 'EXCALIBUR', 'nas versões francesas'], [63.94, 'CLARENT', 'espada de cerimônia'], [67.89, 'MORDRED ROUBA', 'num poema inglês']]),
+   [ph(49.85, 'arthur-espada-na-pedra'), ph(55.95, 'hrb1'), ph(58.17, 'dama'), ph(63.94, 'arthur-mordred-gravura')], [[51.94, '1136', 'um escritor dá o nome'], [55.95, 'CALEDFWLCH', 'em galês'], [59.18, 'EXCALIBUR', 'nas versões francesas'], [63.94, 'CLARENT', 'espada de cerimônia'], [67.89, 'MORDRED ROUBA', 'num poema inglês']]),
  multi([[71.19, 'noble-knight-gawayn'], [76.93, 'noble-arms-gallatin']], 79.94, 'GAWAIN', [ph(71.19, 'gawain1'), ph(73.47, 'gawain2')],
    [[72.59, 'GAWAIN', ''], [73.47, 'ATÉ O MEIO-DIA', 'a força dele cresce'], [76.93, 'GALLATIN', 'a espada de Gawain']]),
- multi([[79.94, 'ignoble-knight-of-black-laundsallyn'], [81.9, 'ignoble-knight-of-high-laundsallyn'], [85.39, 'noble-arms-arfeudutyr']], 91.07, 'LANCELOT', [[79.94, 'none', '']],
+ multi([[79.94, 'ignoble-knight-of-black-laundsallyn'], [81.9, 'ignoble-knight-of-high-laundsallyn'], [85.39, 'noble-arms-arfeudutyr']], 91.07, 'LANCELOT', [ph(79.94, 'lancelot-manuscrito')],
    [[84.19, 'LANCELOT', ''], [85.39, 'ARFEUDUTYR', 'a espada dele'], [88.37, 'SÓ EM OBRAS MODERNAS', 'esse nome']]),
- multi([[91.07, 'noble-knight-gwalchavad'], [97.14, 'heritage-of-the-chalice'], [100.23, 'noble-knight-peredur']], 106.78, 'O GRAAL', [ph(91.07, 'graal1'), ph(100.23, 'graal2')],
+ multi([[91.07, 'noble-knight-gwalchavad'], [97.14, 'heritage-of-the-chalice'], [100.23, 'noble-knight-peredur']], 106.78, 'O GRAAL', [ph(91.07, 'graal1'), ph(93.59, 'tavola-graal-visao-manuscrito'), ph(100.23, 'perceval-chretien-manuscrito')],
    [[92.8, 'GALAHAD', 'filho de Lancelot'], [93.59, 'SANTO GRAAL', 'ele encontra'], [97.14, 'O GRAAL', ''], [101.75, 'PERCIVAL', 'o primeiro herói do Graal'], [102.53, 'FIM DO SÉC. XII', 'numa história francesa']]),
- S('noble-knight-iyvanne', 106.78, 118.28, 'YWAIN', [[106.78, 'none', '']], [[108.24, 'YWAIN', ''], [109.15, 'REI DE VERDADE', ''], [110.99, 'OWAIN', 'filho de Urien'], [113.04, 'RHEGED', 'norte da Grã-Bretanha'], [115.56, '~595', 'morreu']]),
- multi([[118.28, 'noble-knight-drystan'], [120.56, 'isolde-two-tales-of-the-noble-knights']], 134.64, 'TRISTÃO E ISOLDA', [ph(118.28, 'tristao')],
+ S('noble-knight-iyvanne', 106.78, 118.28, 'YWAIN', [ph(106.78, 'tavola-graal-manuscrito-1470')], [[108.24, 'YWAIN', ''], [109.15, 'REI DE VERDADE', ''], [110.99, 'OWAIN', 'filho de Urien'], [113.04, 'RHEGED', 'norte da Grã-Bretanha'], [115.56, '~595', 'morreu']], { bg: true }),
+ multi([[118.28, 'noble-knight-drystan'], [120.56, 'isolde-two-tales-of-the-noble-knights']], 134.64, 'TRISTÃO E ISOLDA', [ph(118.28, 'tristao-isolda-manuscrito'), ph(124.26, 'tristao'), ph(130.59, 'tristao-isolda-mural')],
    [[119.74, 'TRISTÃO', ''], [123.26, 'ISOLDA', ''], [124.26, 'PEDRA DO SÉC. VI', 'na Cornualha'], [126.85, 'DRUSTANUS', 'filho de Cunomorus'], [130.59, 'TRISTÃO E MARCOS?', 'muita gente liga os nomes']]),
  multi([[134.64, 'noble-knight-custennin'], [136.22, 'noble-knight-bedwyr'], [136.84, 'noble-knight-borz'], [137.58, 'noble-knight-eachtar'], [138.34, 'noble-knight-pellinore'], [139.3, 'noble-knight-brothers']], 147.71, 'CAVALEIROS DA LENDA',
-   [ph(134.64, 'tavola')], [[140.64, 'CONSTANTINO', ''], [141.55, 'BEDIVERE', ''], [142.3, 'BORS', ''], [143.05, 'HEITOR', ''], [143.78, 'PELLINORE', ''], [144.6, 'IRMÃOS DE GAWAIN', ''], [145.72, 'TODOS DA LENDA', '']]),
- multi([[147.71, 'gwenhwyfar-queen-of-noble-arms'], [152.04, 'morgan-the-enchantress-of-avalon'], [155.30, 'lady-of-the-lake']], 159.16, 'RAINHA E FEITICEIRAS', [ph(147.71, 'hrb1'), ph(155.30, 'dama')],
+   [ph(134.64, 'tavola-graal-manuscrito-1470'), ph(136.22, 'bedivere-excalibur-beardsley'), ph(139.3, 'graal2')], [[140.64, 'CONSTANTINO', ''], [141.55, 'BEDIVERE', ''], [142.3, 'BORS', ''], [143.05, 'HEITOR', ''], [143.78, 'PELLINORE', ''], [144.6, 'IRMÃOS DE GAWAIN', ''], [145.72, 'TODOS DA LENDA', '']]),
+ multi([[147.71, 'gwenhwyfar-queen-of-noble-arms'], [152.04, 'morgan-the-enchantress-of-avalon'], [155.30, 'lady-of-the-lake']], 159.16, 'RAINHA E FEITICEIRAS', [ph(147.71, 'guinevere-william-morris-1858'), ph(152.04, 'morgana-sandys-1864'), ph(155.30, 'dama')],
    [[150.26, 'GUINEVERE', 'em galês: Gwenhwyfar'], [154.24, 'MORGANA', ''], [156.55, 'DAMA DO LAGO', 'entrega a Excalibur']]),
- S('merlin', 159.16, 167.18, 'MERLIN', [ph(159.16, 'annales')], [[159.98, '573', 'nos anais galeses'], [163.88, 'ENLOUQUECEU', 'numa batalha']]),
- S('noble-knights-of-the-round-table', 167.18, 181.92, 'TÁVOLA REDONDA', [ph(167.18, 'tavola')],
+ S('merlin', 159.16, 167.18, 'MERLIN', [ph(159.16, 'merlin-manuscrito'), ph(163.88, 'annales')], [[159.98, '573', 'nos anais galeses'], [163.88, 'ENLOUQUECEU', 'numa batalha']]),
+ S('noble-knights-of-the-round-table', 167.18, 181.92, 'TÁVOLA REDONDA', [ph(167.18, 'tavola-winchester-great-hall'), ph(173.27, 'tavola'), ph(176.57, 'winchester-castelo')],
    [[169.34, 'WINCHESTER', 'Inglaterra'], [173.27, '5,5 M', 'mais de 1 tonelada'], [176.57, 'SÉC. XIII', 'a madeira'], [178.6, 'HENRIQUE VIII', 'o rosto do rei pintado']]),
  S('avalon', 181.92, 195.67, 'AVALON', [ph(181.92, 'glaston'), ph(188.64, 'cruz')],
    [[182.96, '1191', ''], [184.52, 'GLASTONBURY', 'monges anunciam o túmulo'], [188.64, 'AQUI JAZ O REI ARTHUR', 'na ilha de Avalon'], [193.19, 'FALSA', 'é o que se considera hoje']]),
@@ -186,6 +186,34 @@ function photoSwitch(sg, t, a, x, y, w, h, mode) {
   });
 }
 
+
+// ===== layout 17/12: quadro do mesmo tamanho da carta, imagem preenchendo a altura e passeando =====
+const FX = 600;
+function panImg(img, x, y, w, h, p, alpha, radius = 18) {
+  if (!img || alpha <= 0) return; ctx.save(); ctx.globalAlpha = alpha; rrect(x, y, w, h, radius); ctx.clip();
+  const ir = img.width / img.height; let dh = h, dw = h * ir, dx, dy;
+  if (dw < w) { dw = w; dh = w / ir; dx = x; dy = y - (dh - h) * p; } else { dx = x - (dw - w) * p; dy = y; }
+  ctx.drawImage(img, dx, dy, dw, dh); ctx.restore();
+}
+function pingpong(u) { u = u % 2; return u < 1 ? ss(0, 1, u) : 1 - ss(0, 1, u - 1); }
+function eachPhoto(sg, t, a, fn) {
+  sg.photos.forEach((p, i) => { if (p[1] === 'none') return;
+    const nx = sg.photos[i + 1]; const kin = i === 0 ? eo(clamp((t - sg.a) / 0.5)) : ss(p[0] - 0.1, p[0] + 0.4, t);
+    const kout = nx ? 1 - ss(nx[0] - 0.1, nx[0] + 0.4, t) : 1; const al = a * kin * kout; if (al <= 0) return;
+    const dur = Math.max(2, (nx ? nx[0] : sg.b) - p[0]); fn(IMG[p[1]], al, pingpong((t - p[0]) / Math.max(3, dur)) ); });
+}
+function framePhotos(sg, t, a) {
+  const k = eo(clamp((t - sg.a) / 0.5));
+  ctx.save(); ctx.globalAlpha = a * k; ctx.fillStyle = 'rgba(255,255,255,0.04)'; rrect(FX, CY, CW, CH, 18); ctx.fill(); ctx.restore();
+  eachPhoto(sg, t, a, (img, al, p) => panImg(img, FX + (1 - k) * 60, CY, CW, CH, p, al));
+  ctx.save(); ctx.globalAlpha = a * k * 0.9; ctx.strokeStyle = 'rgba(60,255,122,0.55)'; ctx.lineWidth = 3; rrect(FX, CY, CW, CH, 18); ctx.stroke(); ctx.restore();
+}
+function bgPhotos(sg, t, a) {
+  eachPhoto(sg, t, a, (img, al, p) => { panImg(img, 0, 0, W, H, p, al * 0.55, 0); });
+  const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, 'rgba(0,0,0,0.55)'); g.addColorStop(0.5, 'rgba(0,0,0,0.25)'); g.addColorStop(1, 'rgba(0,0,0,0.75)');
+  ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); ctx.restore();
+}
+
 function intro(t, a) {
   const kIn = eo(clamp(t / 0.5));
   txt('YU-GI-OH', W / 2, 215, { size: 34, font: 'JB', weight: 500, color: GREEN, alpha: a * kIn, ls: 6 });
@@ -225,7 +253,7 @@ function tachy(sg, t, a) {
 function photoOnly(sg, t, a) {
   const k = eo(clamp((t - sg.a) / 0.45));
   txt(sg.title, W / 2, 300 - (1 - k) * 20, { size: 64, alpha: a * k });
-  photoSwitch(sg, t, a, 60, 450, 960, 640, 'cover');
+  eachPhoto(sg, t, a, (img, al, p) => panImg(img, 60, 420, 960, 760, p, al, 24));
   factBlock(sg, t, a);
   note([curPhoto(sg, t)[2]], a);
 }
@@ -260,12 +288,13 @@ window.renderAt = function (t) {
     else {
       let nm = sg.name; if (sg.names) for (const q of sg.names) if (t >= q[0]) nm = q[1];
       let cp = sg.chips; if (sg.chipsAt) for (const q of sg.chipsAt) if (t >= q[0]) cp = q[1];
+      if (sg.bg) bgPhotos(sg, t, a);
       hud({ ...sg, name: nm, chips: cp, a: sg.a }, t, a);
       const ck = eo(clamp((t - sg.a) / 0.5));
       if (sg.cards) sg.cards.forEach((c, i) => { const nx = sg.cards[i + 1]; const kin = i === 0 ? 1 : ss(c[0] - 0.05, c[0] + 0.3, t); const kout = nx ? 1 - ss(nx[0] - 0.05, nx[0] + 0.3, t) : 1;
-        if (kin * kout > 0) card(c[1], CX - (1 - ck) * 60, CY, CW, a * ck * kin * kout, 1); });
-      else card(sg.k, CX - (1 - ck) * 60, CY, CW, a * ck, 1);
-      photoSwitch(sg, t, a, 520, 500, 520, 560, sg.photoMode || 'contain'); if (sg.tachy) tachy(sg, t, a); if (sg.slit) slit(sg, t, a);
+        if (kin * kout > 0) card(c[1], (sg.bg ? (W - CW) / 2 : CX) - (1 - ck) * 60, CY, CW, a * ck * kin * kout, 1); });
+      else card(sg.k, (sg.bg ? (W - CW) / 2 : CX) - (1 - ck) * 60, CY, CW, a * ck, 1);
+      if (!sg.bg) framePhotos(sg, t, a); if (sg.tachy) tachy(sg, t, a); if (sg.slit) slit(sg, t, a);
       factBlock(sg, t, a);
       note([curPhoto(sg, t)[2], 'carta: © Konami / Kazuki Takahashi'], a);
     }

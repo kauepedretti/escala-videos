@@ -17,7 +17,7 @@ const CR = { 'armorial-de-zurique-1': 'Armorial de Zurique, c. 1340 · manuscrit
  'basileia-fonte-do-basilisco': 'fonte do basilisco, Basileia, Suíça · foto real', 'yale-de-beaufort-1': 'yales de Beaufort · Cambridge, foto real', 'yale-de-beaufort-2': 'yale de Beaufort segurando o brasão · foto real',
  'boke-of-saint-albans-1486': 'Boke of Saint Albans, 1486 · livro impresso', 'brasao-zaanstad-baleias': 'brasão de Zaanstad, com duas baleias',
  'oost-e-westzaandam-brasoes-gravura': 'brasões antigos de Oostzaandam e Westzaandam · gravura',
- 'castelo-conwy-bandeira': 'bandeira do País de Gales · foto', 'bandeira-pais-de-gales-2': 'bandeira do País de Gales', 'brasao-scrope-azul-faixa-dourada': 'brasão dos Scrope: azul com faixa dourada' };
+ 'castelo-conwy-bandeira': 'bandeira do País de Gales · foto', 'bandeira-pais-de-gales-2': 'bandeira do País de Gales', 'brasao-scrope-azul-faixa-dourada': 'brasão dos Scrope: azul com faixa dourada', 'arvore-genealogica-manuscrito': 'árvore genealógica · manuscrito medieval', 'marcas-de-cadencia-tabela': 'marcas de cadência · gravura antiga', 'marcas-de-cadencia-filhos': 'marcas de cadência: uma para cada filho · esquema' };
 const PHOTOS = Object.keys(CR);
 const CARDS = ['heraldic-beast-leo','heraldic-beast-unicorn','heraldic-beast-gryphon','heraldic-beast-twin-headed-eagle','heraldic-beast-amphisbaena','heraldic-beast-basilisk','heraldic-beast-eale','heraldic-beast-berners-falcon','heraldic-beast-stad-whale','heraldic-beast-aberconway','number69-heraldry-crest','number8-heraldic-king-genom-heritage','number18-heraldry-patriarch'];
 function load(key, src) { return new Promise(r => { const i = new Image(); i.onload = () => { IMG[key] = i; r(); }; i.onerror = () => { console.log('falta ' + src); r(); }; i.src = src; }); }
@@ -36,12 +36,12 @@ const SEG = [
    [[34.36, 'LEÃO', 'o mais comum na heráldica inglesa'], [37.62, '3 LEÕES', 'no brasão da Inglaterra'], [40.48, 'RICARDO CORAÇÃO DE LEÃO', 'fim do séc. XII']]),
  S('heraldic-beast-unicorn', 44.05, 54.50, 'UNICÓRNIO', [ph(44.05, 'brasao-reino-unido-leao-unicornio-esculpido-1'), ph(48.80, 'brasao-reino-unido-leao-unicornio-esculpido-2')],
    [[45.85, 'ESCÓCIA', 'animal nacional'], [48.80, 'LEÃO + UNICÓRNIO', 'brasão real do Reino Unido'], [53.01, 'ACORRENTADO', '']]),
- S('heraldic-beast-gryphon', 54.50, 59.42, 'GRIFO', [N(54.50)], [[56.16, 'GRIFO', ''], [56.99, 'METADE LEÃO', 'metade águia']]),
+ S('heraldic-beast-gryphon', 54.50, 59.42, 'GRIFO', [ph(54.50, 'armorial-de-zurique-2')], [[56.16, 'GRIFO', ''], [56.99, 'METADE LEÃO', 'metade águia']]),
  S('heraldic-beast-twin-headed-eagle', 59.42, 70.56, 'ÁGUIA DE DUAS CABEÇAS', [ph(59.42, 'aguia-bicefala-bizantina'), ph(67.91, 'bandeira-albania')],
    [[61.60, '2 CABEÇAS', ''], [63.51, 'BIZÂNCIO · SACRO IMPÉRIO', 'e Rússia'], [67.91, 'ALBÂNIA', 'na bandeira até hoje']]),
  S('heraldic-beast-amphisbaena', 70.56, 81.63, 'ANFISBENA', [ph(70.56, 'anfisbena-bestiario-1'), ph(75.40, 'anfisbena-bestiario-2')],
    [[72.56, 'UMA CABEÇA', 'em cada ponta'], [75.40, 'POETA ROMANO', 'Lucano'], [78.16, 'SANGUE DA MEDUSA', 'no deserto da Líbia']]),
- S('heraldic-beast-basilisk', 81.63, 95.39, 'BASILISCO', [ph(81.63, 'basileia-fonte-do-basilisco')],
+ S('heraldic-beast-basilisk', 81.63, 95.39, 'BASILISCO', [ph(81.63, 'anfisbena-bestiario-2'), ph(87.71, 'basileia-fonte-do-basilisco')],
    [[84.58, 'REI DAS SERPENTES', 'matava com o olhar'], [87.71, 'PEQUENO REI', 'em grego'], [90.10, 'BASILEIA', 'segura o brasão desde o séc. XV']]),
  S('heraldic-beast-eale', 95.39, 110.67, 'YALE', [ph(95.39, 'yale-de-beaufort-2'), ph(104.39, 'yale-de-beaufort-1')],
    [[97.80, 'CHIFRES QUE GIRAM', 'para qualquer lado'], [100.68, 'PLÍNIO', 'há quase 2 mil anos'], [104.39, 'MARGARET BEAUFORT', 'mãe de Henrique VII']]),
@@ -52,8 +52,8 @@ const SEG = [
  S('heraldic-beast-aberconway', 141.97, 153.66, 'DRAGÃO', [ph(141.97, 'bandeira-pais-de-gales-2'), ph(147.85, 'castelo-conwy-bandeira')],
    [[143.88, 'DRAGÃO', ''], [144.90, 'ABERCONWY', 'antigo nome galês de Conwy'], [150.47, 'DRAGÃO VERMELHO', 'na bandeira do País de Gales']]),
  S('number69-heraldry-crest', 153.66, 158.28, 'O BRASÃO', [ph(153.66, 'armorial-de-zurique-1')], [[156.66, 'O PRÓPRIO BRASÃO', '']]),
- S('number8-heraldic-king-genom-heritage', 158.28, 168.95, 'REI DOS BRASÕES', [N(158.28)], [[161.63, 'REI DOS BRASÕES', ''], [163.16, 'GENOMA + HERANÇA', ''], [165.50, 'HERANÇA DE FAMÍLIA', '']]),
- S('number18-heraldry-patriarch', 168.95, 194.54, 'PATRIARCA', [N(168.95), ph(186.84, 'brasao-scrope-azul-faixa-dourada')],
+ S('number8-heraldic-king-genom-heritage', 158.28, 168.95, 'REI DOS BRASÕES', [ph(158.28, 'arvore-genealogica-manuscrito')], [[161.63, 'REI DOS BRASÕES', ''], [163.16, 'GENOMA + HERANÇA', ''], [165.50, 'HERANÇA DE FAMÍLIA', '']]),
+ S('number18-heraldry-patriarch', 168.95, 194.54, 'PATRIARCA', [ph(168.95, 'arvore-genealogica-manuscrito'), ph(174.37, 'marcas-de-cadencia-filhos'), ph(183.46, 'marcas-de-cadencia-tabela'), ph(186.84, 'brasao-scrope-azul-faixa-dourada')],
    [[171.83, 'PATRIARCA', 'o chefe da família'], [174.37, 'UMA MARCA POR FILHO', ''], [177.42, '1º: FAIXA COM PONTAS', ''], [179.71, '2º: LUA CRESCENTE', ''], [181.75, '3º: ESTRELA', ''], [183.46, 'MESMO NOME = DESTRUÍDO', 'o efeito da carta'], [187.71, '1389', 'processo pelo mesmo brasão']]),
  { k: 'final', a: 194.54, b: 199.03 },
  { k: 'cta', a: 199.03, b: DURATION },
@@ -189,6 +189,34 @@ function photoSwitch(sg, t, a, x, y, w, h, mode) {
   });
 }
 
+
+// ===== layout 17/12: quadro do mesmo tamanho da carta, imagem preenchendo a altura e passeando =====
+const FX = 600;
+function panImg(img, x, y, w, h, p, alpha, radius = 18) {
+  if (!img || alpha <= 0) return; ctx.save(); ctx.globalAlpha = alpha; rrect(x, y, w, h, radius); ctx.clip();
+  const ir = img.width / img.height; let dh = h, dw = h * ir, dx, dy;
+  if (dw < w) { dw = w; dh = w / ir; dx = x; dy = y - (dh - h) * p; } else { dx = x - (dw - w) * p; dy = y; }
+  ctx.drawImage(img, dx, dy, dw, dh); ctx.restore();
+}
+function pingpong(u) { u = u % 2; return u < 1 ? ss(0, 1, u) : 1 - ss(0, 1, u - 1); }
+function eachPhoto(sg, t, a, fn) {
+  sg.photos.forEach((p, i) => { if (p[1] === 'none') return;
+    const nx = sg.photos[i + 1]; const kin = i === 0 ? eo(clamp((t - sg.a) / 0.5)) : ss(p[0] - 0.1, p[0] + 0.4, t);
+    const kout = nx ? 1 - ss(nx[0] - 0.1, nx[0] + 0.4, t) : 1; const al = a * kin * kout; if (al <= 0) return;
+    const dur = Math.max(2, (nx ? nx[0] : sg.b) - p[0]); fn(IMG[p[1]], al, pingpong((t - p[0]) / Math.max(3, dur)) ); });
+}
+function framePhotos(sg, t, a) {
+  const k = eo(clamp((t - sg.a) / 0.5));
+  ctx.save(); ctx.globalAlpha = a * k; ctx.fillStyle = 'rgba(255,255,255,0.04)'; rrect(FX, CY, CW, CH, 18); ctx.fill(); ctx.restore();
+  eachPhoto(sg, t, a, (img, al, p) => panImg(img, FX + (1 - k) * 60, CY, CW, CH, p, al));
+  ctx.save(); ctx.globalAlpha = a * k * 0.9; ctx.strokeStyle = 'rgba(60,255,122,0.55)'; ctx.lineWidth = 3; rrect(FX, CY, CW, CH, 18); ctx.stroke(); ctx.restore();
+}
+function bgPhotos(sg, t, a) {
+  eachPhoto(sg, t, a, (img, al, p) => { panImg(img, 0, 0, W, H, p, al * 0.55, 0); });
+  const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, 'rgba(0,0,0,0.55)'); g.addColorStop(0.5, 'rgba(0,0,0,0.25)'); g.addColorStop(1, 'rgba(0,0,0,0.75)');
+  ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); ctx.restore();
+}
+
 function intro(t, a) {
   const kIn = eo(clamp(t / 0.5));
   txt('YU-GI-OH', W / 2, 215, { size: 34, font: 'JB', weight: 500, color: GREEN, alpha: a * kIn, ls: 6 });
@@ -228,7 +256,7 @@ function tachy(sg, t, a) {
 function photoOnly(sg, t, a) {
   const k = eo(clamp((t - sg.a) / 0.45));
   txt(sg.title, W / 2, 300 - (1 - k) * 20, { size: 64, alpha: a * k });
-  photoSwitch(sg, t, a, 60, 450, 960, 640, 'cover');
+  eachPhoto(sg, t, a, (img, al, p) => panImg(img, 60, 420, 960, 760, p, al, 24));
   factBlock(sg, t, a);
   note([curPhoto(sg, t)[2]], a);
 }
@@ -263,12 +291,13 @@ window.renderAt = function (t) {
     else {
       let nm = sg.name; if (sg.names) for (const q of sg.names) if (t >= q[0]) nm = q[1];
       let cp = sg.chips; if (sg.chipsAt) for (const q of sg.chipsAt) if (t >= q[0]) cp = q[1];
+      if (sg.bg) bgPhotos(sg, t, a);
       hud({ ...sg, name: nm, chips: cp, a: sg.a }, t, a);
       const ck = eo(clamp((t - sg.a) / 0.5));
       if (sg.cards) sg.cards.forEach((c, i) => { const nx = sg.cards[i + 1]; const kin = i === 0 ? 1 : ss(c[0] - 0.05, c[0] + 0.3, t); const kout = nx ? 1 - ss(nx[0] - 0.05, nx[0] + 0.3, t) : 1;
-        if (kin * kout > 0) card(c[1], CX - (1 - ck) * 60, CY, CW, a * ck * kin * kout, 1); });
-      else card(sg.k, CX - (1 - ck) * 60, CY, CW, a * ck, 1);
-      photoSwitch(sg, t, a, 520, 500, 520, 560, sg.photoMode || 'contain'); if (sg.tachy) tachy(sg, t, a); if (sg.slit) slit(sg, t, a);
+        if (kin * kout > 0) card(c[1], (sg.bg ? (W - CW) / 2 : CX) - (1 - ck) * 60, CY, CW, a * ck * kin * kout, 1); });
+      else card(sg.k, (sg.bg ? (W - CW) / 2 : CX) - (1 - ck) * 60, CY, CW, a * ck, 1);
+      if (!sg.bg) framePhotos(sg, t, a); if (sg.tachy) tachy(sg, t, a); if (sg.slit) slit(sg, t, a);
       factBlock(sg, t, a);
       note([curPhoto(sg, t)[2], 'carta: © Konami / Kazuki Takahashi'], a);
     }
