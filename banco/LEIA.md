@@ -111,3 +111,7 @@ Roman (primeiras imagens, 07/12): carina, grande-nuvem-de-magalhaes, fornax-a, c
 ## 2026-12-11 — lote de 116 fotos (commits 6375bfb/fab7cc8/b49e49b)
 - 90 organizadas em banco/ (epNNN-assunto); renders/esquemas → ilustracoes-nao-reais (-ilustracao).
 - 26 apagadas: duplicatas, marca d'água, visualizações/renders, fotos erradas (Blue Marble sem Brasil, "Roman x Hubble" = pessoa com maquete, impacto lunar = visualização), Tsar Bomba não confirmadas, versões com grade/Adobe Stock.
+
+## 2026-12-17 — lote EP183–EP190
+- 26 organizadas (renders da Parker, Mariner 2, Phaethon e cartas celestes em ilustracoes-nao-reais).
+- Apagada: "espelho do Webb" (era um enfeite de parede à venda, não o telescópio).
