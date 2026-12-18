@@ -118,3 +118,5 @@ Roman (primeiras imagens, 07/12): carina, grande-nuvem-de-magalhaes, fornax-a, c
 
 ## 2026-12-18 — EP194 (areia) + conferência de fotos
 - 4 organizadas em terra-e-natureza/ (ep194-): areia macro (Calumet), grãos ao microscópio (Greenberg), dunas aéreas da Namíbia, dunas com pessoa (escala).
+
+- EP82: Dmanisi (crânio D4500/D2600, Museu Nacional da Geórgia; Wikipédia/reprodução) em homo/especies/.
