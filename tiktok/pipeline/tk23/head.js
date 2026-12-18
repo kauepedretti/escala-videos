@@ -1,0 +1,31 @@
+const W = 1080, H = 1920, PI = Math.PI;
+const GREEN = '#3CFF7A', BLUE = '#9cc8ff', RED = '#ff5a3c';
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const ss = (a, b, x) => { const s = clamp((x - a) / (b - a)); return s * s * (3 - 2 * s); };
+const eo = s => 1 - Math.pow(1 - s, 3);
+const lerp = (a, b, s) => a + (b - a) * s;
+const out = document.getElementById('out'), ctx = out.getContext('2d');
+const IMG = {};
+function load(key, src) { return new Promise(r => { const i = new Image(); i.onload = () => { IMG[key] = i; r(); }; i.onerror = () => { console.log('falta ' + src); r(); }; i.src = src; }); }
+const ph = (t, k) => [t, k, CR[k]];
+const S = (k, a, b, chips, photos, facts, extra = {}) => Object.assign({ k, a, b, name: nm(k), chips, photos, facts }, extra);
+const multi = (list, b, chips, photos, facts, extra = {}) => S(list[0][1], list[0][0], b, chips, photos, facts, Object.assign({ names: list.slice(1).map(([t, k]) => [t, nm(k)]), cards: list }, extra));
+const CR = {"prose-edda-manuscript-codex-regius": "manuscrito da Edda · Islândia, Idade Média", "prose-edda-manuscript-codex-regius2": "manuscrito da Edda · Islândia, Idade Média", "odin-sleipnir-tjangvide-image-stone": "Odin no cavalo Sleipnir · pedra de Tjängvide, Gotland", "mjolnir-pendant-viking-museum": "pingente do martelo de Thor · peça viking real", "thor-goats-chariot-marten-winge-1872": "Thor e seus bodes · Mårten Eskil Winge, 1872", "thor-fishing-jormungandr-altuna-runestone": "Thor pescando a serpente · pedra rúnica de Altuna", "gleipnir-fenrir-binding-illustration-1909": "Fenrir preso por Gleipnir · ilustração de 1909", "fenrir-tyr-hand-gotland-picture-stone": "pedra rúnica viking · foto real", "valkyrie-harby-figurine": "valquíria de Hårby · estatueta viking real", "days-of-the-week-norse-gods-thursday-thor": "os dias da semana · ilustração (Sketchplanations)"};
+const PHOTOS = Object.keys(CR);
+const CARDS = ["odin-fatherofthe-aesir", "nordic-relic-gungnir", "nordic-relic-hlidskjalf", "thor-lordofthe-aesir", "nordic-relic-megingjord", "tanngrisnirofthe-nordic-beasts", "tanngnjostrofthe-nordic-beasts", "loki-lordofthe-aesir", "fenrirthe-nordic-wolf", "jormungardrthe-nordic-serpent", "gleipnirthe-fettersof-fenrir", "tyrofthe-nordic-champions", "nordic-relic-draupnir", "nordic-beast-gullinbursti", "nordic-smith-ivaldi", "valkyrieofthe-nordic-ascendant", "mimirofthe-nordic-ascendant"];
+const NM = {"odin-fatherofthe-aesir": "ODIN, FATHER OF THE AESIR", "nordic-relic-gungnir": "NORDIC RELIC GUNGNIR", "nordic-relic-hlidskjalf": "NORDIC RELIC HLIDSKJALF", "thor-lordofthe-aesir": "THOR, LORD OF THE AESIR", "nordic-relic-megingjord": "NORDIC RELIC MEGINGJORD", "tanngrisnirofthe-nordic-beasts": "TANNGRISNIR OF THE NORDIC BEASTS", "tanngnjostrofthe-nordic-beasts": "TANNGNJOSTR OF THE NORDIC BEASTS", "loki-lordofthe-aesir": "LOKI, LORD OF THE AESIR", "fenrirthe-nordic-wolf": "FENRIR THE NORDIC WOLF", "jormungardrthe-nordic-serpent": "JORMUNGARDR THE NORDIC SERPENT", "gleipnirthe-fettersof-fenrir": "GLEIPNIR, THE FETTERS OF FENRIR", "tyrofthe-nordic-champions": "TYR OF THE NORDIC CHAMPIONS", "nordic-relic-draupnir": "NORDIC RELIC DRAUPNIR", "nordic-beast-gullinbursti": "NORDIC BEAST GULLINBURSTI", "nordic-smith-ivaldi": "NORDIC SMITH IVALDI", "valkyrieofthe-nordic-ascendant": "VALKYRIE OF THE NORDIC ASCENDANT", "mimirofthe-nordic-ascendant": "MIMIR OF THE NORDIC ASCENDANT"};
+const nm = k => NM[k] || k.toUpperCase().replace(/-/g, " ");
+const SEG = [
+{ k: 'intro', a: 0, b: 3.89 },
+{ k: 'edda', a: 3.89, b: 12.40, title: 'A EDDA', photos: [ph(3.89, 'prose-edda-manuscript-codex-regius'), ph(9.0, 'prose-edda-manuscript-codex-regius2')], facts: [[3.89, 'ISLÂNDIA', 'por volta de 1220'], [9.80, 'A EDDA', 'de Snorri Sturluson']] },
+multi([[12.40, 'odin-fatherofthe-aesir'], [20.44, 'nordic-relic-gungnir'], [23.36, 'nordic-relic-hlidskjalf']], 28.21, 'ODIN', [ph(12.40, 'odin-sleipnir-tjangvide-image-stone')], [[14.64, 'ODIN', 'o pai dos deuses'], [16.84, 'UM OLHO SÓ', 'trocou o outro por sabedoria'], [22.14, 'GUNGNIR', 'a lança'], [25.34, 'HLIDSKJALF', 'o trono que via os 9 mundos']]),
+multi([[28.21, 'thor-lordofthe-aesir'], [32.12, 'nordic-relic-megingjord'], [36.23, 'tanngrisnirofthe-nordic-beasts'], [38.9, 'tanngnjostrofthe-nordic-beasts']], 47.87, 'THOR', [ph(28.21, 'mjolnir-pendant-viking-museum'), ph(36.23, 'thor-goats-chariot-marten-winge-1872')], [[30.18, 'THOR', 'o deus do trovão'], [32.12, 'MEGINGJORD', 'o cinto que dobrava a força'], [36.23, 'OS DOIS BODES', 'puxavam a carruagem'], [43.03, 'COMIDOS À NOITE', 'ressuscitados de manhã']]),
+multi([[47.87, 'loki-lordofthe-aesir'], [52.36, 'fenrirthe-nordic-wolf'], [54.7, 'jormungardrthe-nordic-serpent']], 61.24, 'LOKI', [ph(47.87, 'thor-fishing-jormungandr-altuna-runestone')], [[49.94, 'LOKI', 'o deus das trapaças'], [52.36, 'OS FILHOS', 'o lobo e a serpente'], [57.33, 'A SERPENTE', 'dá a volta no mundo']]),
+S('gleipnirthe-fettersof-fenrir', 61.24, 71.49, 'GLEIPNIR', [ph(61.24, 'gleipnir-fenrir-binding-illustration-1909')], [[63.60, 'A CORRENTE', 'que prendeu o lobo'], [65.62, '6 COISAS IMPOSSÍVEIS', ''], [68.06, 'PASSOS DE GATO', 'e barba de mulher']]),
+S('tyrofthe-nordic-champions', 71.49, 80.20, 'TYR', [ph(71.49, 'fenrir-tyr-hand-gotland-picture-stone')], [[73.68, 'TYR', 'o deus da guerra'], [75.57, 'PERDEU A MÃO', 'na boca do Fenrir']]),
+multi([[80.20, 'nordic-relic-draupnir'], [87.45, 'nordic-beast-gullinbursti'], [92.19, 'nordic-smith-ivaldi']], 97.60, 'TESOUROS', [ph(80.20, 'prose-edda-manuscript-codex-regius2')], [[81.99, 'DRAUPNIR', 'o anel de ouro de Odin'], [83.77, 'A CADA 9 NOITES', '8 anéis novos'], [89.44, 'GULLINBURSTI', 'o javali de ouro de Frey'], [93.96, 'IVALDI', 'pai dos anões ferreiros']]),
+multi([[97.60, 'valkyrieofthe-nordic-ascendant'], [103.44, 'mimirofthe-nordic-ascendant']], 108.86, 'VALQUÍRIAS', [ph(97.60, 'valkyrie-harby-figurine')], [[99.94, 'AS VALQUÍRIAS', 'escolhiam os mortos em batalha'], [105.74, 'MIMIR', 'guardião do poço da sabedoria']]),
+{ k: 'cal', a: 108.86, b: 118.87, title: 'NO SEU CALENDÁRIO', photos: [ph(108.86, 'days-of-the-week-norse-gods-thursday-thor')], facts: [[112.02, 'TUESDAY', 'dia de Tyr'], [113.69, 'WEDNESDAY', 'dia de Odin'], [115.34, 'THURSDAY', 'dia de Thor']] },
+{ k: 'final', a: 118.87, b: 123.06 },
+{ k: 'cta', a: 123.06, b: DURATION },
+];
