@@ -115,3 +115,6 @@ Roman (primeiras imagens, 07/12): carina, grande-nuvem-de-magalhaes, fornax-a, c
 ## 2026-12-17 — lote EP183–EP190
 - 26 organizadas (renders da Parker, Mariner 2, Phaethon e cartas celestes em ilustracoes-nao-reais).
 - Apagada: "espelho do Webb" (era um enfeite de parede à venda, não o telescópio).
+
+## 2026-12-18 — EP194 (areia) + conferência de fotos
+- 4 organizadas em terra-e-natureza/ (ep194-): areia macro (Calumet), grãos ao microscópio (Greenberg), dunas aéreas da Namíbia, dunas com pessoa (escala).
