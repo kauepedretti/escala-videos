@@ -1,4 +1,3 @@
-// TikTok Yu-Gi-Oh 16 — Deuses Egípcios (2D canvas, sem logo)
 const W = 1080, H = 1920, PI = Math.PI;
 const GREEN = '#3CFF7A', BLUE = '#9cc8ff', RED = '#ff5a3c';
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -7,15 +6,17 @@ const eo = s => 1 - Math.pow(1 - s, 3);
 const lerp = (a, b, s) => a + (b - a) * s;
 const out = document.getElementById('out'), ctx = out.getContext('2d');
 const IMG = {};
+function load(key, src) { return new Promise(r => { const i = new Image(); i.onload = () => { IMG[key] = i; r(); }; i.onerror = () => { console.log('falta ' + src); r(); }; i.src = src; }); }
+const ph = (t, k) => [t, k, CR[k]];
+const S = (k, a, b, chips, photos, facts, extra = {}) => Object.assign({ k, a, b, name: nm(k), chips, photos, facts }, extra);
+const multi = (list, b, chips, photos, facts, extra = {}) => S(list[0][1], list[0][0], b, chips, photos, facts, Object.assign({ names: list.slice(1).map(([t, k]) => [t, nm(k)]), cards: list }, extra));
 const CR = { 'osiris-estatua': 'estátua de Osíris · foto real', 'obelisco-templo-luxor': 'obelisco na entrada do templo de Luxor · foto real', 'obelisco-latrao-roma': 'obelisco de Latrão, Roma · foto real',
  'obelisco-inacabado-assua-1': 'obelisco inacabado, Assuã · foto real', 'obelisco-inacabado-assua-2': 'obelisco inacabado, Assuã · foto real',
  'ra-barca-solar-pintura': 'barca solar de Rá · pintura de túmulo', 'ra-horakhty-estela': 'Rá-Horakhty · estela egípcia', 'ra-horakhty-tumulo': 'Rá-Horakhty com o disco solar · pintura de túmulo' };
 const PHOTOS = Object.keys(CR);
 const CARDS = ['slifer-the-sky-dragon','obelisk-the-tormentor','the-winged-dragon-of-ra','holactie-the-creator-of-light'];
 function load(key, src) { return new Promise(r => { const i = new Image(); i.onload = () => { IMG[key] = i; r(); }; i.onerror = () => { console.log('falta ' + src); r(); }; i.src = src; }); }
-const ph = (t, k) => [t, k, CR[k]];
 const nm = k => k.toUpperCase().replace(/-/g, ' ').replace('HOLACTIE THE', 'HOLACTIE, THE');
-const S = (k, a, b, chips, photos, facts, extra = {}) => Object.assign({ k, a, b, name: nm(k), chips, photos, facts }, extra);
 const SEG = [
  { k: 'intro', a: 0, b: 7.40 },
  S('slifer-the-sky-dragon', 7.40, 28.56, 'OSÍRIS', [ph(7.40, 'osiris-estatua')],
@@ -29,6 +30,7 @@ const SEG = [
  { k: 'final', a: 83.92, b: 88.10 },
  { k: 'cta', a: 88.10, b: DURATION },
 ];
+
 
 // ---------- fundo ----------
 const BG = document.createElement('canvas'); BG.width = W; BG.height = H;
@@ -147,7 +149,7 @@ function barsBlock(sg, t, a) {
 }
 
 
-function curPhoto(sg, t) { if (!sg.photos.length) return [0, '', 'esquema ilustrativo']; let p = sg.photos[0]; for (const q of sg.photos) if (t >= q[0]) p = q; return p; }
+function curPhoto(sg, t) { if (!sg.photos.length) return [0, '', '']; let p = sg.photos[0]; for (const q of sg.photos) if (t >= q[0]) p = q; return p; }
 function photoSwitch(sg, t, a, x, y, w, h, mode) {
   // crossfade entre as fotos do segmento
   sg.photos.forEach((p, i) => {
@@ -160,15 +162,43 @@ function photoSwitch(sg, t, a, x, y, w, h, mode) {
   });
 }
 
+
+// ===== layout 17/12: quadro do mesmo tamanho da carta, imagem preenchendo a altura e passeando =====
+const FX = 600;
+function panImg(img, x, y, w, h, p, alpha, radius = 18) {
+  if (!img || alpha <= 0) return; ctx.save(); ctx.globalAlpha = alpha; rrect(x, y, w, h, radius); ctx.clip();
+  const ir = img.width / img.height; let dh = h, dw = h * ir, dx, dy;
+  if (dw < w) { dw = w; dh = w / ir; dx = x; dy = y - (dh - h) * p; } else { dx = x - (dw - w) * p; dy = y; }
+  ctx.drawImage(img, dx, dy, dw, dh); ctx.restore();
+}
+function pingpong(u) { u = u % 2; return u < 1 ? ss(0, 1, u) : 1 - ss(0, 1, u - 1); }
+function eachPhoto(sg, t, a, fn) {
+  sg.photos.forEach((p, i) => { if (p[1] === 'none') return;
+    const nx = sg.photos[i + 1]; const kin = i === 0 ? eo(clamp((t - sg.a) / 0.5)) : ss(p[0] - 0.1, p[0] + 0.4, t);
+    const kout = nx ? 1 - ss(nx[0] - 0.1, nx[0] + 0.4, t) : 1; const al = a * kin * kout; if (al <= 0) return;
+    const dur = Math.max(2, (nx ? nx[0] : sg.b) - p[0]); fn(IMG[p[1]], al, pingpong((t - p[0]) / Math.max(3, dur)) ); });
+}
+function framePhotos(sg, t, a) {
+  const k = eo(clamp((t - sg.a) / 0.5));
+  ctx.save(); ctx.globalAlpha = a * k; ctx.fillStyle = 'rgba(255,255,255,0.04)'; rrect(FX, CY, CW, CH, 18); ctx.fill(); ctx.restore();
+  eachPhoto(sg, t, a, (img, al, p) => panImg(img, FX + (1 - k) * 60, CY, CW, CH, p, al));
+  ctx.save(); ctx.globalAlpha = a * k * 0.9; ctx.strokeStyle = 'rgba(60,255,122,0.55)'; ctx.lineWidth = 3; rrect(FX, CY, CW, CH, 18); ctx.stroke(); ctx.restore();
+}
+function bgPhotos(sg, t, a) {
+  eachPhoto(sg, t, a, (img, al, p) => { panImg(img, 0, 0, W, H, p, al * 0.55, 0); });
+  const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, 'rgba(0,0,0,0.55)'); g.addColorStop(0.5, 'rgba(0,0,0,0.25)'); g.addColorStop(1, 'rgba(0,0,0,0.75)');
+  ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); ctx.restore();
+}
+
 function intro(t, a) {
   const kIn = eo(clamp(t / 0.5));
   txt('YU-GI-OH', W / 2, 215, { size: 34, font: 'JB', weight: 500, color: GREEN, alpha: a * kIn, ls: 6 });
-  txt('DEUSES EGÍPCIOS', W / 2, 290, { size: 96, alpha: a * kIn });
-  const fan = ['slifer-the-sky-dragon','obelisk-the-tormentor','the-winged-dragon-of-ra'];
+  txt('DEUSES EGÍPCIOS', W / 2, 290, { size: fitSize('DEUSES EGÍPCIOS', 96, 980), alpha: a * kIn });
+  const fan = CARDS.slice(0,7);
   fan.forEach((key, i) => { const k = eo(clamp((t - 0.3 - i * 0.12) / 0.45)); if (k <= 0) return;
     const n = fan.length, ang = (i - (n - 1) / 2) * 0.15, w = 240, h = w * 86 / 59;
     ctx.save(); ctx.translate(W / 2, 1180); ctx.rotate(ang * k); ctx.translate(-w / 2, -h - 330 + (1 - k) * 80); card(key, 0, 0, w, a * k); ctx.restore(); });
-  txt('OBELISK, SLIFER E RA', W / 2, 1130, { size: 84, alpha: a * eo(clamp((t - 0.9) / 0.4)), stroke: true });
+  txt('OBELISK, SLIFER E RA', W / 2, 1130, { size: fitSize('OBELISK, SLIFER E RA', 84, 980), alpha: a * eo(clamp((t - 0.9) / 0.4)), stroke: true });
   txt('NOMES DO EGITO ANTIGO', W / 2, 1220, { size: 64, color: GREEN, alpha: a * eo(clamp((t - 1.6) / 0.4)), stroke: true });
   note(['cartas: © Konami / Kazuki Takahashi'], a);
 }
@@ -199,15 +229,15 @@ function tachy(sg, t, a) {
 function photoOnly(sg, t, a) {
   const k = eo(clamp((t - sg.a) / 0.45));
   txt(sg.title, W / 2, 300 - (1 - k) * 20, { size: 64, alpha: a * k });
-  photoSwitch(sg, t, a, 60, 450, 960, 640, 'cover');
+  eachPhoto(sg, t, a, (img, al, p) => panImg(img, 60, 420, 960, 760, p, al, 24));
   factBlock(sg, t, a);
   note([curPhoto(sg, t)[2]], a);
 }
 function finalGrid(t, a) {
   const T0 = SEG.find(s => s.k === 'final').a;
-  txt('TRÊS DEUSES, UMA PEDRA SÓ', W / 2, 260, { size: fitSize('TRÊS DEUSES, UMA PEDRA SÓ', 64, 980), alpha: a * eo(clamp((t - T0) / 0.4)) });
+  txt('TRÊS DEUSES, UMA PEDRA SÓ', W / 2, 260, { size: fitSize('TRÊS DEUSES, UMA PEDRA SÓ', 60, 980), alpha: a * eo(clamp((t - T0) / 0.4)) });
   txt('E UM SOL QUE NASCE TODO DIA', W / 2, 340, { size: fitSize('E UM SOL QUE NASCE TODO DIA', 60, 980), color: GREEN, alpha: a * eo(clamp((t - T0 - 1.2) / 0.4)) });
-  const w = 210, h = w * 86 / 59, gap = 18, PER = 2;
+  const w = 200, h = w * 86 / 59, gap = 12, PER = 4;
   CARDS.forEach((key, i) => { const row = Math.floor(i / PER), col = i % PER;
     const nr = Math.min(PER, CARDS.length - row * PER); const x = W / 2 - (nr * w + (nr - 1) * gap) / 2 + col * (w + gap), y = 440 + row * (h + 14);
     const k = eo(clamp((t - T0 - i * 0.025) / 0.4)); card(key, x, y + (1 - k) * 40, w, a * k); });
@@ -234,12 +264,14 @@ window.renderAt = function (t) {
     else {
       let nm = sg.name; if (sg.names) for (const q of sg.names) if (t >= q[0]) nm = q[1];
       let cp = sg.chips; if (sg.chipsAt) for (const q of sg.chipsAt) if (t >= q[0]) cp = q[1];
+      if (sg.bg) bgPhotos(sg, t, a);
       hud({ ...sg, name: nm, chips: cp, a: sg.a }, t, a);
       const ck = eo(clamp((t - sg.a) / 0.5));
       if (sg.cards) sg.cards.forEach((c, i) => { const nx = sg.cards[i + 1]; const kin = i === 0 ? 1 : ss(c[0] - 0.05, c[0] + 0.3, t); const kout = nx ? 1 - ss(nx[0] - 0.05, nx[0] + 0.3, t) : 1;
-        if (kin * kout > 0) card(c[1], CX - (1 - ck) * 60, CY, CW, a * ck * kin * kout, 1); });
-      else card(sg.k, CX - (1 - ck) * 60, CY, CW, a * ck, 1);
-      photoSwitch(sg, t, a, 520, 500, 520, 560, sg.photoMode || 'contain'); if (sg.tachy) tachy(sg, t, a); if (sg.slit) slit(sg, t, a);
+        if (kin * kout > 0) card(c[1], (sg.bg ? (W - CW) / 2 : CX) - (1 - ck) * 60, CY, CW, a * ck * kin * kout, 1); });
+      else if (sg.solo) { const sw = 480; card(sg.k, (W - sw) / 2, CY - 40 + (1 - ck) * 40, sw, a * ck, 1); }
+      else card(sg.k, (sg.bg ? (W - CW) / 2 : CX) - (1 - ck) * 60, CY, CW, a * ck, 1);
+      if (!sg.bg && !sg.solo) framePhotos(sg, t, a); if (sg.tachy) tachy(sg, t, a); if (sg.slit) slit(sg, t, a);
       factBlock(sg, t, a);
       note([curPhoto(sg, t)[2], 'carta: © Konami / Kazuki Takahashi'], a);
     }
